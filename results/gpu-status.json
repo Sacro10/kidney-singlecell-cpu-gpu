@@ -1,0 +1,6 @@
+{
+  "backend": "gpu",
+  "status": "pending",
+  "reason": "Development host is macOS with no NVIDIA CUDA device. GPU environment resolution and execution have not been validated.",
+  "speedup": null
+}

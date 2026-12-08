@@ -70,6 +70,7 @@ class Recorder:
         self.stop.set(); self.thread.join()
         self.result['transfer_seconds'] = (sum(v for k,v in self.result['stages_seconds'].items()
             if k.startswith(('host_to_device','device_to_host'))) if self.cp else None)
+        self.result["transfer_note"] = "Explicit matrix transfers only; library-internal embedding/graph transfers remain in their algorithm stages"
         self.result.update(status="complete", peak_process_rss_bytes=self.peak_rss,
                            peak_device_used_bytes_sampled=self.peak_gpu,
                            memory_note="20ms sampled RSS; device-wide CUDA used memory includes context/other processes; may miss peaks")

@@ -11,7 +11,7 @@ This portfolio project implements a reproducible mouse kidney workflow and an in
 ## Start here
 
 ```bash
-# Python 3.11, Linux; seedocs/SETUP.md for GPU setup
+# Python 3.11, Linux; see docs/SETUP.md for GPU setup
 python3.11 -m venv .venv
 source .venv/bin/activate
 pip install -rrequirements-cpu.lock.txt

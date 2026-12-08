@@ -53,6 +53,6 @@ def benchmark_chart(paths, output):
         ax.bar(x+i*width, vals, width, label=f"{r['backend']} run {i+1}")
     ax.set_xticks(x+width*(len(records)-1)/2, stages, rotation=50, ha='right')
     ax.set_ylabel('Measured wall time (seconds)'); ax.legend()
-    ax.set_title('Measured stages • includes first-use compilation • no inferred speedup')
+    ax.set_title('Measured stages • first-use work included where incurred • no inferred speedup')
     output=Path(output); output.parent.mkdir(parents=True,exist_ok=True)
     fig.tight_layout(); fig.savefig(output,dpi=300,bbox_inches='tight'); plt.close(fig)

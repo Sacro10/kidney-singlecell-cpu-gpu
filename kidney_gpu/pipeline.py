@@ -13,6 +13,12 @@ PARAMS = dict(seed=42, min_genes=200, min_cells=3, max_mito_pct=20,
 def run(input_path, output, backend="cpu"):
     out = Path(output); out.mkdir(parents=True, exist_ok=True)
     rec = Recorder(backend)
+    if backend == 'gpu':
+        try:
+            import rapids_singlecell as rsc  # initialize backend outside the analysis timer
+        except Exception:
+            rec.stop.set(); rec.thread.join()
+            raise
     start = time.perf_counter()
     rec.result.update(input_sha256=digest(input_path), parameters=PARAMS, input_path=str(input_path))
     try:
@@ -30,7 +36,6 @@ def run(input_path, output, backend="cpu"):
             a.layers['counts'] = a.X.copy()
         ops = sc
         if backend == 'gpu':
-            import rapids_singlecell as rsc
             ops = rsc
             with rec.stage('host_to_device'):
                 rsc.get.anndata_to_GPU(a)

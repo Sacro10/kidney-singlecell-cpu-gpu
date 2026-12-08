@@ -27,7 +27,7 @@ The real Tabula Muris kidney workflow completed on **{record['hardware']['cpu']}
 
 Analysis wall time: **{record['analysis_seconds']:.3f} seconds**. Total including figures and AnnData writing: **{record['total_seconds']:.3f} seconds**. Sampled peak process RSS: **{record['peak_process_rss_bytes']/2**20:.1f} MiB**. These are a single local functionality measurement after earlier development runs, with compilation caches warmed; no performance distribution or speedup is claimed. The test suite was not running alongside this recorded run. Other system activity was not controlled.
 
-Recorded code commit: `{record['git_commit']}`; dirty tree at measurement: `{record['git_dirty']}`. The later report/export commit does not change the measured pipeline. All installed package versions, input hash and exact thread environment are in [cpu-benchmark.json](cpu-benchmark.json). GPU memory and transfer time are null for this CPU run. Downloads, imports and backend initialization are outside the timer.
+Recorded code commit: `{record['git_commit']}`; dirty tree at measurement: `{record['git_dirty']}`. Later report/export changes and GPU-only import placement do not change the measured CPU operations. All installed package versions, input hash and exact thread environment are in [cpu-benchmark.json](cpu-benchmark.json). GPU memory and transfer time are null for this CPU run. Downloads, imports and backend initialization are outside the timer.
 
 | Measured stage | Seconds |
 |---|---:|

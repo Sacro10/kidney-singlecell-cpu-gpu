@@ -4,7 +4,7 @@ The real Tabula Muris kidney workflow completed on **Apple M4**, macOS, Python 3
 
 Analysis wall time: **5.271 seconds**. Total including figures and AnnData writing: **7.553 seconds**. Sampled peak process RSS: **1122.5 MiB**. These are a single local functionality measurement after earlier development runs, with compilation caches warmed; no performance distribution or speedup is claimed. The test suite was not running alongside this recorded run. Other system activity was not controlled.
 
-Recorded code commit: `a6cf7a7e103fd142b4f6c4691c8ffacbcfced0bc`; dirty tree at measurement: `False`. The later report/export commit does not change the measured pipeline. All installed package versions, input hash and exact thread environment are in [cpu-benchmark.json](cpu-benchmark.json). GPU memory and transfer time are null for this CPU run. Downloads, imports and backend initialization are outside the timer.
+Recorded code commit: `a6cf7a7e103fd142b4f6c4691c8ffacbcfced0bc`; dirty tree at measurement: `False`. Later report/export changes and GPU-only import placement do not change the measured CPU operations. All installed package versions, input hash and exact thread environment are in [cpu-benchmark.json](cpu-benchmark.json). GPU memory and transfer time are null for this CPU run. Downloads, imports and backend initialization are outside the timer.
 
 | Measured stage | Seconds |
 |---|---:|

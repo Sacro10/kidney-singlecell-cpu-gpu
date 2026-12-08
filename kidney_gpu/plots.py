@@ -6,7 +6,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import scanpy as sc
 
-MARKERS = {'Proximal tubule':['Lrp2','Slc34a1'], 'Loop of Henle':['Umod','Slc12a1'],
+MARKERS = {'Proximal tubule':['Lrp2','Slc34a1'], 'Thick ascending limb':['Umod','Slc12a1'],
            'Distal tubule':['Slc12a3'], 'Collecting duct':['Aqp2','Atp6v1b1'],
            'Podocyte':['Nphs1','Nphs2'], 'Endothelium':['Pecam1','Kdr'],
            'Immune':['Ptprc','Cd3d','Lyz2']}
@@ -29,7 +29,7 @@ def figures(a, qc, out):
     markers = {k:v for k,v in markers.items() if v}
     if markers:
         dp = sc.pl.dotplot(a, markers, groupby='leiden', use_raw=True, return_fig=True,
-                          title='Candidate lineage markers • log-normalized counts')
+                          figsize=(11, 7))
         dp.make_figure(); save(dp.fig,out,'marker_dotplot')
         genes = [g for group in markers.values() for g in group][:6]
         sc.pl.umap(a, color=genes, use_raw=True, ncols=3, show=False, color_map='viridis')

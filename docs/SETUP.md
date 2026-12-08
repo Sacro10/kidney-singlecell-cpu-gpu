@@ -1,6 +1,6 @@
 # Linux setup and troubleshooting
 
-CPU target: Ubuntu 22.04/24.04, Python 3.11, `git`, `make`, >=8 GB RAM and >=3 GB free disk (environments can need more). CPU functionality was exercised on macOS; Linux CI configuration is supplied but its hosted result is pending until pushed.
+CPU target: Ubuntu 22.04/24.04, Python 3.11, `git`, `make`, >=8 GB RAM and >=3 GB free disk (environments can need more). CPU functionality was exercised on real data on macOS. A clean Ubuntu 22.04 / Python 3.11 CPU CI run installed the lock and passed all 10 offline tests: [CI evidence](https://github.com/Sacro10/kidney-singlecell-cpu-gpu/actions/runs/48081272958). Linux CI uses synthetic data and a local acquisition fixture; it does not download the full source dataset.
 
 ```bash
 python3.11 -m venv .venv

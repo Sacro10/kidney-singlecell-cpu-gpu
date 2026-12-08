@@ -1,0 +1,18 @@
+{
+  "cpu_tests_local": {
+    "passed": 10,
+    "command": "make test PYTHON=.venv/bin/python"
+  },
+  "cpu_tests_linux": {
+    "passed": 10,
+    "seconds": 40.79,
+    "url": "https://github.com/Sacro10/kidney-singlecell-cpu-gpu/actions/runs/48081272958",
+    "platform": "Ubuntu 22.04 x86_64",
+    "python": "3.11.18",
+    "commit": "eea9fc7"
+  },
+  "gpu": {
+    "status": "pending",
+    "local_invocation": "explicit RuntimeError: non-CUDA host; no measurement generated"
+  }
+}

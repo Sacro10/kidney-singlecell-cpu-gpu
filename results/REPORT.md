@@ -51,7 +51,7 @@ make cpu PYTHON=.venv/bin/python
 .venv/bin/python -m pip check
 ```
 
-The offline suite passed **10 tests**, including synthetic end-to-end CPU analysis, integrity failures, an offline acquisition fixture, measured-chart validation, and identity comparison. GPU invocation was checked to fail explicitly on this non-CUDA host; it did not generate a measurement. A clean Linux CI run is tracked separately after publishing.
+The offline suite passed **10 tests**, including synthetic end-to-end CPU analysis, integrity failures, an offline acquisition fixture, measured-chart validation, and identity comparison. GPU invocation was checked to fail explicitly on this non-CUDA host; it did not generate a measurement. A [clean Ubuntu 22.04 CI run](https://github.com/Sacro10/kidney-singlecell-cpu-gpu/actions/runs/48081272958) installed the pinned CPU dependencies and passed all 10 offline tests (40.79 seconds). The real-data measurement above remains a macOS run.
 
 ## Remaining before a GPU performance claim
 

@@ -6,7 +6,9 @@ What cell populations can we identify in a public kidney single-cell RNA-seq dat
 
 This portfolio project implements a reproducible mouse kidney workflow and an instrumented CPU/GPU comparison. It emphasizes scientific interpretation, transparent timing boundaries, and communicating where GPU acceleration does and does not help. It is independent work, not affiliated with or endorsed by NVIDIA.
 
-**Status:** CPU workflow executed on real data; GPU execution pending on NVIDIA hardware. No GPU speedup is claimed. See [measured results](results/REPORT.md) for the completed local run and remaining work.
+**Status:** CPU workflow executed on real data; all 10 offline tests passed locally and in [Linux CI](https://github.com/Sacro10/kidney-singlecell-cpu-gpu/actions/runs/48081272958); GPU execution pending on NVIDIA hardware. No GPU speedup is claimed. See [measured results](results/REPORT.md) for the completed local run and remaining work.
+
+![CPU checks](https://github.com/Sacro10/kidney-singlecell-cpu-gpu/actions/workflows/cpu.yml/badge.svg)
 
 ## Start here
 

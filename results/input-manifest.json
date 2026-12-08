@@ -1,0 +1,18 @@
+{
+  "url": "https://ndownloader.figshare.com/files/10700167",
+  "archive_md5": "54b906fda6d1deca563860de75412527",
+  "archive_sha256": "e001f8bd815bd31585c1469f074352850e414514f5547566cf6c6284c7528deb",
+  "members": [
+    "droplet/Kidney-10X_P4_5/matrix.mtx",
+    "droplet/Kidney-10X_P4_6/matrix.mtx",
+    "droplet/Kidney-10X_P7_5/matrix.mtx"
+  ],
+  "seed": 42,
+  "requested_cells": 2000,
+  "available_cells": 2782,
+  "shape": [
+    2000,
+    23433
+  ],
+  "h5ad_sha256": "ec6842cf22db145e1ffdf59d2da1a7e56a90937f8500f84cf2a5d8eedc230a0b"
+}

@@ -2,7 +2,7 @@
 
 Ben Niba • Columbia biomedical engineering undergraduate • prior kidney genetics research
 
-The question is which cell populations can be distinguished in public mouse kidney single-cell RNA-seq data, and which computations benefit from a GPU. This is an exploratory workflow and engineering comparison, not a new kidney atlas or clinical study.
+The completed study asks which cell populations can be distinguished in public mouse kidney single-cell RNA-seq data and measures CPU computational costs. GPU acceleration is an optional future question; no GPU execution or speedup has been measured. This is an exploratory workflow and engineering comparison, not a new kidney atlas or clinical study.
 
 1. Run `make cpu`. Inspect `qc.pdf`: cells with fewer than 200 detected genes or more than 20% mitochondrial counts are excluded; genes must occur in at least three surviving cells. These are starting thresholds, not universal kidney standards. Mitochondrial fractions can reflect cell stress and biological differences. Check sensitivity before drawing conclusions. The source has already called cells; ambient RNA and doublets are not corrected here.
 2. Each cell is normalized to 10,000 counts and log1p transformed. Raw counts remain in a layer; all retained log-normalized genes are retained in `.raw` for marker inspection. Seurat-flavor dispersion selection chooses approximately 2,000 variable genes on the CPU in both workflows. No covariate regression, scaling, or batch correction is performed. This makes the comparison easier to audit but leaves library effects as a possible explanation for clusters.

@@ -1,6 +1,6 @@
 {
   "backend": "gpu",
-  "status": "pending",
-  "reason": "Development host is macOS with no NVIDIA CUDA device. GPU environment resolution and execution have not been validated.",
+  "status": "deferred",
+  "reason": "Published project uses completed CPU results only. GPU environment resolution and CUDA execution have not been validated; GPU evaluation is optional future work.",
   "speedup": null
 }

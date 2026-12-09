@@ -1,14 +1,24 @@
-# Kidney single-cell analysis: CPU Scanpy and GPU RAPIDS
+# Kidney single-cell analysis with Scanpy
 
 **Ben Niba — Columbia biomedical engineering undergraduate, with prior kidney genetics research.**
 
-What cell populations can we identify in a public kidney single-cell RNA-seq dataset, and which stages benefit from GPU acceleration?
+What cell populations can we identify in a public kidney single-cell RNA-seq dataset, and how can we make the analysis reproducible and its computational costs transparent?
 
-This portfolio project implements a reproducible mouse kidney workflow and an instrumented CPU/GPU comparison. It emphasizes scientific interpretation, transparent timing boundaries, and communicating where GPU acceleration does and does not help. It is independent work, not affiliated with or endorsed by NVIDIA.
+This portfolio project presents a completed, reproducible mouse kidney analysis using Scanpy on a CPU. It emphasizes scientific interpretation, measured computational costs, and transparent limitations. An experimental RAPIDS-singlecell backend is retained for optional future validation; this project does not contain a completed CPU/GPU comparison. It is independent work, not affiliated with or endorsed by NVIDIA.
 
-**Status:** CPU workflow executed on real data; all 10 offline tests passed locally and in [Linux CI](https://github.com/Sacro10/kidney-singlecell-cpu-gpu/actions/runs/48081272958); GPU execution pending on NVIDIA hardware. No GPU speedup is claimed. See [measured results](results/REPORT.md) for the completed local run and remaining work.
+**Status:** CPU workflow executed on real data; all 10 offline tests passed locally and in [Linux CI](https://github.com/Sacro10/kidney-singlecell-cpu-gpu/actions/runs/48081272958); The published study uses CPU results only. GPU evaluation is deferred; no GPU execution or speedup is claimed. See [measured results](results/REPORT.md) for the completed local run and remaining work.
 
 ![CPU checks](https://github.com/Sacro10/kidney-singlecell-cpu-gpu/actions/workflows/cpu.yml/badge.svg)
+
+## Published CPU results
+
+The measured Apple M4 run sampled 2,000 public Tabula Muris kidney cells and retained **1,999 cells** after QC. Analysis used **2,000 selected genes** and produced **16 exploratory Leiden clusters**. Analysis wall time was **5.271 s**, or **7.553 s** including figures and AnnData writing, with **1,122.5 MiB** sampled peak process RSS.
+
+These timings are one local functionality measurement after earlier development runs, with compilation caches warmed—not a repeated performance benchmark. Candidate proximal tubule, thick ascending limb, distal convoluted tubule, endothelial and immune populations are supported provisionally by marker inspection; some clusters remain unresolved. Labels require independent biological review.
+
+![Measured CPU clusters](results/cpu-umap_clusters.png)
+
+Read the [measured report and marker evidence](results/REPORT.md) for timing boundaries, confounding factors, figures and interpretation limits.
 
 ## Start here
 
@@ -29,9 +39,9 @@ make cpu
 - [Linux setup, exact GPU commands and troubleshooting](docs/SETUP.md)
 - [Executed results and limitations](results/REPORT.md)
 
-## Compare on a GPU
+## Optional future work: GPU comparison (not executed)
 
-On a Linux NVIDIA host, create the supplied environment and run both backends there:
+The CPU study above is the current deliverable. CUDA work is deferred and is not required to reproduce it. The following is an unvalidated future path, not a completed comparison. On a compatible Linux NVIDIA host:
 
 ```bash
 conda env create -fenvironment-gpu.yml
@@ -73,7 +83,7 @@ tests/             offline integrity, timing/chart and synthetic CPU integration
 docs/              data terms, tutorial, Linux setup/troubleshooting
 results/           actual CPU benchmark JSON and figures; GPU status/report
 requirements-cpu.lock.txt   exact tested CPU dependency versions
-environment-gpu.yml        candidate pinned GPU environment (not yet solved/tested)
+environment-gpu.yml        optional candidate GPU environment (not yet solved/tested)
 Makefile           one-command acquisition, runs, comparison, charts, tests
 .github/workflows/cpu.yml   offline Linux CPU test job
 ```

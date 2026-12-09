@@ -12,7 +12,7 @@
     "commit": "eea9fc7"
   },
   "gpu": {
-    "status": "pending",
+    "status": "deferred",
     "local_invocation": "explicit RuntimeError: non-CUDA host; no measurement generated"
   }
 }

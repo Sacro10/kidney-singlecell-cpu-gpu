@@ -53,11 +53,15 @@ make cpu PYTHON=.venv/bin/python
 
 The offline suite passed **10 tests**, including synthetic end-to-end CPU analysis, integrity failures, an offline acquisition fixture, measured-chart validation, and identity comparison. GPU invocation was checked to fail explicitly on this non-CUDA host; it did not generate a measurement. A [clean Ubuntu 22.04 CI run](https://github.com/Sacro10/kidney-singlecell-cpu-gpu/actions/runs/48081272958) installed the pinned CPU dependencies and passed all 10 offline tests (40.79 seconds). The real-data measurement above remains a macOS run.
 
-## Remaining before a GPU performance claim
+## Current scope and remaining review
+
+The published project is the completed CPU analysis. GPU evaluation is deferred and is not required for this CPU deliverable. Before presenting biological labels as established findings, review marker combinations, source-library effects, rare populations and QC sensitivity with an independent domain reviewer. Timing claims remain limited to the single recorded local run.
+
+## Optional future GPU study
 
 1. Resolve and execute the candidate GPU environment on Linux NVIDIA hardware; publish its explicit package lock and driver version.
 2. Run both backends on the same host and exact prepared input, repeat measurements, inspect agreement metrics and marker consistency, and retain all JSONs.
 3. Run all 2,782 kidney cells (`CELLS=0`); for a meaningful scaling claim, add a separately documented larger kidney cohort rather than duplicating cells.
 4. Review provisional biology, source-library effects, rare populations and QC sensitivity, ideally with a kidney researcher.
 
-It is reasonable to describe this as a reproducible CPU workflow with an implemented GPU path pending hardware validation. Do not claim GPU acceleration results until measured. Exact GPU commands are in [SETUP.md](../docs/SETUP.md).
+Describe the current project as a reproducible Scanpy CPU analysis with measured runtime and exploratory kidney population interpretation. The implemented GPU path remains experimental and unvalidated. Do not claim GPU acceleration results until measured. Exact GPU commands are in [SETUP.md](../docs/SETUP.md).

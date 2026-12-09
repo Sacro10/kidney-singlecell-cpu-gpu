@@ -12,7 +12,9 @@ make test
 make cpu
 ```
 
-## NVIDIA GPU host (execution pending)
+## Optional future NVIDIA GPU study (deferred)
+
+The published deliverable uses CPU results only. This section is retained as an experimental integration path; CUDA execution is not required for the completed CPU analysis.
 
 Use Linux x86_64, a CUDA 12 compatible NVIDIA driver and supported RAPIDS GPU. Check the [RAPIDS platform requirements](https://docs.rapids.ai/install/) for the selected release and GPU architecture before provisioning; macOS and Apple GPUs cannot execute CUDA. A 16 GB device is a reasonable development target, not a measured minimum. This environment has **not** been resolved or executed here.
 
